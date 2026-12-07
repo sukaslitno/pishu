@@ -1,0 +1,25 @@
+{
+  "name": "pishu",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Пишу — лёгкое браузерное расширение для фоновой записи видео и звука вкладки с микрофоном",
+  "type": "module",
+  "scripts": {
+    "dev": "vite build --watch",
+    "build:hud": "node scripts/build-hud.mjs",
+    "build": "tsc --noEmit && vite build && npm run build:hud",
+    "pack": "npm run build && rm -f pishu-extension.zip && (cd dist && zip -r -9 -X ../pishu-extension.zip . -x '*.DS_Store')",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.287",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.6",
+    "vitest": "^2.1.8"
+  },
+  "dependencies": {
+    "preact": "^11.2.0"
+  }
+}

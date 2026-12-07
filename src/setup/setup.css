@@ -1,0 +1,575 @@
+/* ==========================================================================
+   Пишу Setup & Settings — Ultra-Light Achromatic Zero-Stroke Page
+   ========================================================================== */
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg);
+}
+
+.setup-page {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 40px 24px 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Hero Header */
+.setup-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 4px 2px 10px;
+  flex-wrap: wrap;
+}
+
+.setup-hero-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 180px;
+  flex: 1;
+}
+
+.setup-hero-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--ink);
+}
+
+/* Section Group Card (zero stroke) */
+.setup-card {
+  background-color: var(--surface);
+  border-radius: var(--r-lg);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: box-shadow var(--ease);
+}
+
+.setup-card.is-highlighted {
+  box-shadow: 0 0 0 2px var(--focus-ring);
+}
+
+.setup-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.setup-card-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.setup-card-desc {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-3);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+/* Segmented controls inside cards use surface-2 track */
+.setup-card .segmented-track {
+  background-color: var(--surface-2);
+}
+
+.setup-card .segment-btn {
+  height: 34px;
+  font-size: 12.5px;
+}
+
+.setup-card .segment-btn[aria-pressed="true"] {
+  background-color: var(--surface-4);
+}
+
+html[data-theme="light"] .setup-card .segment-btn[aria-pressed="true"] {
+  background-color: var(--surface);
+}
+
+/* Folder Box */
+.setup-folder-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  background-color: var(--surface-2);
+}
+
+.setup-folder-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.setup-folder-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  word-break: break-word;
+}
+
+.setup-folder-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.setup-folder-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+/* Inputs & Fields */
+.setup-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.setup-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+.setup-hint {
+  font-size: 11.5px;
+  color: var(--ink-3);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.setup-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background-color: var(--surface-2);
+  color: var(--ink);
+  font-size: 13px;
+  transition: background-color var(--ease-fast);
+}
+
+.setup-input::placeholder {
+  color: var(--ink-4);
+}
+
+.setup-input:focus {
+  background-color: var(--surface-3);
+}
+
+/* Clean Select Row (borrowed from «Босс Пиздит») */
+.setup-select-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 44px;
+  border-radius: var(--r-sm);
+  background-color: var(--surface-2);
+  transition: background-color var(--ease-fast);
+}
+
+.setup-select-wrap:hover {
+  background-color: var(--surface-3);
+}
+
+.setup-select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 44px;
+  padding: 0 34px 0 14px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.setup-select option {
+  background-color: var(--surface-2);
+  color: var(--ink);
+}
+
+.setup-select-chevron {
+  position: absolute;
+  right: 14px;
+  color: var(--ink-3);
+  pointer-events: none;
+  display: inline-flex;
+}
+
+.setup-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.setup-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+@media (max-width: 600px) {
+  .setup-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .setup-folder-box {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Sliders */
+.setup-slider-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.setup-slider-val {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+/* Live Monochrome Mic Test */
+.setup-mic-test {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  background-color: var(--surface-2);
+}
+
+.setup-mic-test-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.setup-mic-test-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.setup-mic-test-title {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.setup-mic-test-sub {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.setup-mic-meter-track {
+  width: 100%;
+  height: 6px;
+  border-radius: var(--r-pill);
+  background-color: var(--surface-3);
+  overflow: hidden;
+  transition: background-color var(--ease-fast);
+}
+
+.setup-mic-meter-track.is-live {
+  background-color: var(--surface-4);
+}
+
+.setup-mic-meter-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: var(--r-pill);
+  background-color: var(--ink);
+  transform-origin: left center;
+  transition: transform 65ms linear;
+}
+
+/* Choice Cards (Zero-Stroke) */
+.setup-preset-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+@media (max-width: 600px) {
+  .setup-preset-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.setup-choice-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px 13px;
+  text-align: left;
+  border-radius: var(--r-md);
+  background-color: var(--surface-2);
+  color: var(--ink);
+  transition:
+    background-color var(--ease-fast),
+    color var(--ease-fast);
+}
+
+.setup-choice-card:hover:not(:disabled) {
+  background-color: var(--surface-3);
+}
+
+.setup-choice-card[aria-pressed="true"] {
+  background-color: var(--surface-3);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.28);
+}
+
+html[data-theme="light"] .setup-choice-card[aria-pressed="true"] {
+  background-color: var(--surface);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px rgba(10, 10, 10, 0.22);
+}
+
+.setup-choice-title {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.setup-choice-sub {
+  font-size: 11.5px;
+  color: var(--ink-3);
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.setup-choice-card[aria-pressed="true"] .setup-choice-sub {
+  color: var(--ink-2);
+}
+
+/* Filename Token Pills (pure proportional sans) */
+.setup-token-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.setup-token-chip {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: var(--r-pill);
+  background-color: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 11.5px;
+  font-weight: 500;
+  transition: background-color var(--ease-fast), color var(--ease-fast);
+}
+
+.setup-token-chip:hover {
+  background-color: var(--surface-3);
+  color: var(--ink);
+}
+
+.setup-preview-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: var(--r-sm);
+  background-color: var(--info-soft);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--info);
+  overflow: hidden;
+}
+
+.setup-preview-pill svg {
+  flex-shrink: 0;
+  color: var(--info);
+}
+
+.setup-preview-pill span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Toggle Rows */
+.setup-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 2px 0;
+}
+
+.setup-toggle-label {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.setup-toggle-sub {
+  font-size: 12px;
+  color: var(--ink-3);
+  margin-top: 2px;
+  text-wrap: pretty;
+}
+
+/* Pending OPFS Items */
+.setup-pending-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.setup-pending-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 15px;
+  border-radius: var(--r-md);
+  background-color: var(--surface-2);
+  flex-wrap: wrap;
+}
+
+.setup-pending-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.setup-pending-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.setup-pending-sub {
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
+.setup-pending-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+/* Shortcuts List */
+.setup-shortcut-list {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r-md);
+  background-color: var(--surface-2);
+  overflow: hidden;
+}
+
+.setup-shortcut-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 15px;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.setup-shortcut-row + .setup-shortcut-row {
+  border-top: 1px solid var(--sep);
+}
+
+.setup-kbd-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.setup-shortcut-list .app-kbd {
+  background-color: var(--surface-3);
+}
+
+/* Feedback Notice */
+.setup-inline-alert {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 14px;
+  border-radius: var(--r-sm);
+  background-color: var(--surface-2);
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+/* Onboarding Footer CTA */
+.setup-footer-cta {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  flex-wrap: wrap;
+}
+
+.setup-footer-copy {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.setup-footer-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.setup-footer-sub {
+  font-size: 12px;
+  color: var(--ink-3);
+  line-height: 1.45;
+  text-wrap: pretty;
+}

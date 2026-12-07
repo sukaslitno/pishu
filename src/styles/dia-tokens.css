@@ -1,0 +1,647 @@
+/* ==========================================================================
+   Пишу — Achromatic Zero-Stroke Design System
+   Grounded in «Босс Пиздит» Zero-Stroke UI + UMBRA Smoked Glass & Pure Sans
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* Achromatic Dark Zero-Stroke Palette */
+  --bg: #0a0a0a;
+  --surface: #131313;
+  --surface-2: #1c1c1c;
+  --surface-3: #242424;
+  --surface-4: #2e2e2e;
+
+  --ink: #ffffff;
+  --ink-2: #b4b4b4;
+  --ink-3: #828282;
+  --ink-4: #6b6b6b;
+  --on-ink: #0a0a0a;
+  --ink-hover: #e5e5e5;
+
+  /* Strict Signal-Only Semantics */
+  --danger: #e5484d;
+  --danger-hover: #d93d42;
+  --danger-soft: rgba(229, 72, 77, 0.16);
+  --status-ok: #22c55e;
+  --status-ok-soft: rgba(34, 197, 94, 0.15);
+  --status-warn: #f59e0b;
+  --status-warn-soft: rgba(245, 158, 11, 0.16);
+  --info: #7cb4ff;
+  --info-soft: rgba(110, 168, 254, 0.14);
+
+  /* Subtle Structural & Focus Tokens */
+  --sep: rgba(255, 255, 255, 0.08);
+  --focus-ring: rgba(255, 255, 255, 0.35);
+  --thumb-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  --toast-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+
+  /* Smoked Glass (UMBRA) */
+  --glass-bg: rgba(16, 16, 18, 0.72);
+  --glass-rim: rgba(255, 255, 255, 0.12);
+  --glass-highlight: rgba(255, 255, 255, 0.14);
+
+  /* Pure Proportional Sans ONLY (zero monospace, zero serif) */
+  --font-sans: "Inter Tight", "Inter", -apple-system, BlinkMacSystemFont,
+    "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+
+  /* Tactile Radii */
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-toast: 18px;
+  --r-lg: 20px;
+  --r-xl: 24px;
+  --r-pill: 9999px;
+
+  /* Motion */
+  --ease: 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-fast: 150ms ease;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+
+  /* Achromatic Paper Inverted Zero-Stroke Palette */
+  --bg: #f5f5f3;
+  --surface: #ffffff;
+  --surface-2: #ebebea;
+  --surface-3: #e0e0de;
+  --surface-4: #d4d4d2;
+
+  --ink: #0a0a0a;
+  --ink-2: #525252;
+  --ink-3: #737373;
+  --ink-4: #9e9e9e;
+  --on-ink: #ffffff;
+  --ink-hover: #262626;
+
+  --danger: #e5484d;
+  --danger-hover: #d93d42;
+  --danger-soft: rgba(229, 72, 77, 0.12);
+  --status-ok: #16a34a;
+  --status-ok-soft: rgba(22, 163, 74, 0.13);
+  --status-warn: #d97706;
+  --status-warn-soft: rgba(217, 119, 6, 0.14);
+  --info: #2563eb;
+  --info-soft: rgba(37, 99, 235, 0.10);
+
+  --sep: rgba(10, 10, 10, 0.08);
+  --focus-ring: rgba(10, 10, 10, 0.25);
+  --thumb-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+  --toast-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+
+  --glass-bg: rgba(246, 246, 244, 0.76);
+  --glass-rim: rgba(10, 10, 10, 0.09);
+  --glass-highlight: rgba(255, 255, 255, 0.75);
+}
+
+/* Base Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.38;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Subtle Scrollbars */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--surface-3);
+  border-radius: var(--r-pill);
+}
+
+/* Proportional Tabular Numbers (no monospace) */
+.app-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   App Squircle Icon + Live Voice Wave (Disrupt Hardware Squircle)
+   ========================================================================== */
+.app-orb {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background-color: transparent;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.36);
+  transition: opacity var(--ease);
+}
+
+.app-orb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  pointer-events: none;
+  user-select: none;
+}
+
+.app-orb.is-paused-orb {
+  opacity: 0.62;
+}
+
+html[data-theme="light"] .app-orb {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+}
+
+.hdl-wave {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(0, 0, 0, 0.54);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  opacity: 0;
+  transform: scale(0.65);
+  transition:
+    opacity 200ms ease,
+    transform 260ms cubic-bezier(0.24, 1.34, 0.38, 1);
+  pointer-events: none;
+}
+
+.app-orb.is-live .hdl-wave {
+  opacity: 1;
+  transform: none;
+}
+
+.hdl-wave i {
+  display: block;
+  width: 2.5px;
+  border-radius: var(--r-pill);
+  background-color: #ffffff;
+  transform-origin: center center;
+  transition: transform 80ms linear;
+  will-change: transform;
+}
+
+.hdl-wave i:nth-child(1) {
+  height: 8px;
+}
+
+.hdl-wave i:nth-child(2) {
+  height: 14px;
+}
+
+.hdl-wave i:nth-child(3) {
+  height: 14px;
+}
+
+.hdl-wave i:nth-child(4) {
+  height: 8px;
+}
+
+/* ==========================================================================
+   Status Dot (single 7px signal)
+   ========================================================================== */
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--r-pill);
+  flex-shrink: 0;
+  background-color: var(--ink-4);
+  transition: background-color var(--ease);
+}
+
+.status-dot.is-rec {
+  background-color: var(--danger);
+  animation: app-rec-pulse 1.7s ease-in-out infinite;
+}
+
+.status-dot.is-paused {
+  background-color: var(--status-warn);
+}
+
+.status-dot.is-ok {
+  background-color: var(--status-ok);
+}
+
+.status-dot.is-warn {
+  background-color: var(--status-warn);
+}
+
+@keyframes app-rec-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(229, 72, 77, 0.52);
+  }
+  50% {
+    opacity: 0.72;
+    box-shadow: 0 0 0 4px rgba(229, 72, 77, 0);
+  }
+}
+
+/* ==========================================================================
+   Circular Icon Button (36x36, zero stroke)
+   ========================================================================== */
+.circle-icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-pill);
+  background-color: var(--surface-2);
+  color: var(--ink-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition:
+    background-color var(--ease-fast),
+    color var(--ease-fast),
+    transform var(--ease-fast);
+}
+
+.circle-icon-btn:hover:not(:disabled) {
+  background-color: var(--surface-3);
+  color: var(--ink);
+}
+
+.circle-icon-btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.circle-icon-btn[aria-pressed="true"] {
+  background-color: var(--ink);
+  color: var(--on-ink);
+}
+
+/* ==========================================================================
+   Pill Buttons (zero stroke)
+   ========================================================================== */
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: var(--r-pill);
+  background-color: var(--surface-3);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition:
+    background-color var(--ease-fast),
+    color var(--ease-fast),
+    transform var(--ease-fast);
+}
+
+.pill-btn:hover:not(:disabled) {
+  background-color: var(--surface-4);
+}
+
+.pill-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.pill-btn.is-sm {
+  height: 28px;
+  padding: 0 11px;
+  font-size: 12px;
+}
+
+.pill-btn-accent {
+  background-color: var(--ink);
+  color: var(--on-ink);
+}
+
+.pill-btn-accent:hover:not(:disabled) {
+  background-color: var(--ink-hover);
+}
+
+.pill-btn-danger {
+  background-color: var(--danger-soft);
+  color: var(--danger);
+}
+
+.pill-btn-danger:hover:not(:disabled) {
+  background-color: rgba(229, 72, 77, 0.24);
+}
+
+/* ==========================================================================
+   Segmented Track (38px pill segments — exact «Босс Пиздит»)
+   ========================================================================== */
+.segmented-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 3px;
+  padding: 4px;
+  border-radius: var(--r-pill);
+  background-color: var(--surface);
+}
+
+.segment-btn {
+  height: 38px;
+  border-radius: var(--r-pill);
+  background-color: transparent;
+  color: var(--ink-3);
+  font-size: 13px;
+  font-weight: 400;
+  padding: 0 10px;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition:
+    background-color var(--ease-fast),
+    color var(--ease-fast);
+}
+
+.segment-btn:hover:not(:disabled) {
+  color: var(--ink);
+}
+
+.segment-btn[aria-pressed="true"] {
+  background-color: var(--surface-3);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+html[data-theme="light"] .segment-btn[aria-pressed="true"] {
+  background-color: var(--surface-2);
+}
+
+/* Compact Segmented Pill (Theme / Format inside Settings cards) */
+.compact-segmented {
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--r-pill);
+  background-color: var(--surface-2);
+}
+
+.compact-segment-btn {
+  height: 26px;
+  min-width: 66px;
+  padding: 0 11px;
+  border-radius: var(--r-pill);
+  background-color: transparent;
+  color: var(--ink-3);
+  font-size: 12px;
+  font-weight: 400;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color var(--ease-fast),
+    color var(--ease-fast);
+}
+
+.compact-segment-btn:hover:not(:disabled) {
+  color: var(--ink);
+}
+
+.compact-segment-btn[aria-pressed="true"] {
+  background-color: var(--surface-4);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.compact-segment-btn.is-icon {
+  min-width: 0;
+  width: 34px;
+  height: 28px;
+  padding: 0;
+}
+
+/* Inline Semantic Status Icons (replaces status dots) */
+.status-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--ink-3);
+}
+
+.status-icon.is-ok {
+  color: var(--status-ok);
+}
+
+.status-icon.is-warn {
+  color: var(--status-warn);
+}
+
+.status-icon.is-danger {
+  color: var(--danger);
+}
+
+html[data-theme="light"] .compact-segment-btn[aria-pressed="true"] {
+  background-color: var(--surface);
+}
+
+/* ==========================================================================
+   Switch (38x22 zero-stroke pill toggle — exact «Босс Пиздит»)
+   ========================================================================== */
+.app-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 38px;
+  height: 22px;
+  border-radius: var(--r-pill);
+  background-color: var(--surface-3);
+  flex-shrink: 0;
+  transition: background-color var(--ease-fast);
+}
+
+.app-switch::before {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  left: 3px;
+  top: 3px;
+  border-radius: var(--r-pill);
+  background-color: var(--ink-2);
+  transition:
+    left var(--ease),
+    background-color var(--ease-fast);
+}
+
+.app-switch[aria-checked="true"] {
+  background-color: var(--ink);
+}
+
+.app-switch[aria-checked="true"]::before {
+  left: 19px;
+  background-color: var(--on-ink);
+}
+
+/* ==========================================================================
+   Clean Thin Range Slider (4px track + 14px thumb — exact «Босс Пиздит»)
+   ========================================================================== */
+.app-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 16px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.app-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: var(--r-pill);
+  background-color: var(--surface-3);
+}
+
+.app-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background-color: var(--ink);
+  box-shadow: var(--thumb-shadow);
+  transition: transform var(--ease-fast);
+}
+
+.app-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+html[data-theme="light"] .app-range::-webkit-slider-thumb {
+  background-color: #0a0a0a;
+}
+
+/* ==========================================================================
+   Monochrome Badge & Tactile Keycap (proportional sans ONLY)
+   ========================================================================== */
+.app-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: var(--r-pill);
+  background-color: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.app-badge.is-ok {
+  color: var(--status-ok);
+  background-color: var(--status-ok-soft);
+}
+
+.app-badge.is-warn {
+  color: var(--status-warn);
+  background-color: var(--status-warn-soft);
+}
+
+.app-badge.is-danger {
+  color: var(--danger);
+  background-color: var(--danger-soft);
+}
+
+.app-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: var(--r-xs);
+  background-color: var(--surface-2);
+  color: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+/* Optical Edge-Fade Separator (UMBRA) */
+.app-sep {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--sep) 50%, transparent 100%);
+}
+
+/* Subtle Entrance Animation */
+@keyframes app-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.app-fade-in {
+  animation: app-fade-in 170ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-dot.is-rec,
+  .app-fade-in {
+    animation: none !important;
+  }
+}
